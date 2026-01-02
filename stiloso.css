@@ -1,0 +1,143 @@
+/* ===== FUNDO BOLO ===== */
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    background: #fcdfb6; /* bolo */
+    position: relative;
+}
+
+/* ===== CALDA ROSA ===== */
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 40%;
+    background: #f48fb1;
+    z-index: 1;
+}
+/* Cartão */
+    .card {
+        width: 100%;
+        max-width: 320px;
+        padding: 20px;
+        border-radius: 18px;
+    }
+
+    .balloons {
+        font-size: 34px;
+        margin-bottom: 10px;
+    }
+
+    .card h1 {
+        font-size: 22px;
+    }
+
+    .card h2 {
+        font-size: 16px;
+    }
+
+    .card p {
+        font-size: 14px;
+    }
+
+    .footer {
+        font-size: 12px;
+    }
+
+    /* Granulados menores */
+    .sprinkle {
+        width: 6px;
+        height: 3px;
+        animation-duration: 3s;
+    }
+
+/* ===== BORDA SENOIDAL DA CALDA ===== */
+body::after {
+    content: "";
+    position: absolute;
+    top: 40%;
+    left: 0;
+    transform: rotateX(180deg);
+
+    width: 100%;
+    height: 120px;
+    background-repeat: repeat-x;
+    background-size: 200px 120px;
+    background-image: url("data:image/svg+xml;utf8,\
+<svg xmlns='http://www.w3.org/2000/svg' width='200' height='120' viewBox='0 0 200 120'>\
+<path d='M0 40 Q50 0 100 40 T200 40 V120 H0 Z' fill='%23f48fb1'/>\
+</svg>");
+    z-index: 2;
+}
+
+/* ===== CARTÃO ===== */
+.card {
+    background: #fff;
+    width: 360px;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+    z-index: 10;
+}
+
+.balloons {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.card h1 { color: #e91e63; }
+.card h2 { color: #555; }
+.card p  { color: #666; }
+
+.footer {
+    margin-top: 20px;
+    font-style: italic;
+    color: #999;
+}
+
+/* ===== GRANULADOS ===== */
+.sprinkle {
+    position: absolute;
+    width: 8px;
+    height: 4px;
+    border-radius: 3px;
+    opacity: 0.9;
+    z-index: 3;
+    animation: escorrer 4s linear forwards;
+}
+
+@keyframes escorrer {
+    from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(80px) rotate(360deg);
+        opacity: 0;
+    }
+}
+@media (max-width: 480px) {
+
+    body {
+        padding: 12px;
+    }
+
+    /* Calda ocupa menos tela no celular */
+    body::before {
+        height: 32%;
+    }
+
+    body::after {
+        top: 32%;
+        height: 90px;
+        background-size: 140px 90px;
+        transform: scaleY(-1);
+    }
+}
